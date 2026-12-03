@@ -53,6 +53,8 @@ class WebProfilerWidgetDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Shared\WebProfilerExtension\Dependency\Plugin\WebProfilerDataCollectorPluginInterface>
      */
     public function getDataCollectorPlugins()
@@ -61,6 +63,8 @@ class WebProfilerWidgetDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @deprecated Use {@link \SprykerShop\Yves\WebProfilerWidget\WebProfilerWidgetDependencyProvider::getDataCollectorPlugins()} instead.
      *
      * @return array<\Silex\ServiceProviderInterface>
