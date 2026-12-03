@@ -7,9 +7,11 @@
 
 namespace SprykerShop\Yves\WebProfilerWidget;
 
+use Spryker\Service\Container\ContainerInterface;
 use Spryker\Shared\Twig\Loader\FilesystemLoader;
 use Spryker\Shared\Twig\Loader\FilesystemLoaderInterface;
 use Spryker\Yves\Kernel\AbstractFactory;
+use SprykerShop\Yves\WebProfilerWidget\EventListener\LazyWebDebugToolbarListener;
 use SprykerShop\Yves\WebProfilerWidget\Router\WebProfilerRouterBuilder;
 use Symfony\Component\Form\Extension\DataCollector\FormDataCollector;
 use Symfony\Component\Form\Extension\DataCollector\FormDataCollectorInterface;
@@ -105,5 +107,10 @@ class WebProfilerWidgetFactory extends AbstractFactory
     public function createDataCollectorTypeExtension(): FormTypeExtensionInterface
     {
         return new DataCollectorTypeExtension($this->createFormDataCollector());
+    }
+
+    public function createLazyWebDebugToolbarListener(ContainerInterface $container): LazyWebDebugToolbarListener
+    {
+        return new LazyWebDebugToolbarListener($container);
     }
 }

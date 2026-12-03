@@ -18,7 +18,6 @@ use Symfony\Bridge\Twig\Extension\ProfilerExtension;
 use Symfony\Bundle\WebProfilerBundle\Controller\ExceptionPanelController;
 use Symfony\Bundle\WebProfilerBundle\Controller\ProfilerController;
 use Symfony\Bundle\WebProfilerBundle\Controller\RouterController;
-use Symfony\Bundle\WebProfilerBundle\EventListener\WebDebugToolbarListener;
 use Symfony\Bundle\WebProfilerBundle\Twig\WebProfilerExtension;
 use Symfony\Cmf\Component\Routing\ChainRouter;
 use Symfony\Component\ErrorHandler\ErrorRenderer\FileLinkFormatter;
@@ -327,11 +326,9 @@ class WebProfilerApplicationPlugin extends AbstractPlugin implements Application
         $profilerService = $container->get(static::SERVICE_PROFILER);
         /** @var \Symfony\Component\HttpFoundation\RequestStack $requestStack */
         $requestStack = $container->get(static::SERVICE_REQUEST_STACK);
-        /** @var \Twig\Environment $twigService */
-        $twigService = $container->get(static::SERVICE_TWIG);
 
         $dispatcher->addSubscriber(new ProfilerListener($profilerService, $requestStack, null, false, false));
-        $dispatcher->addSubscriber(new WebDebugToolbarListener($twigService, false, WebDebugToolbarListener::ENABLED, new WebDebugToolbarUrlGenerator()));
+        $dispatcher->addSubscriber($this->getFactory()->createLazyWebDebugToolbarListener($container));
 
         /** @var \Symfony\Component\EventDispatcher\EventSubscriberInterface $requestService */
         $requestService = $profilerService->get(static::SERVICE_REQUEST);
